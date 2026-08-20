@@ -87,7 +87,11 @@ const LIMITER_OPTION_KEYS = [
 // performance.now is preferred because it is monotonic; Date.now can jump
 // backwards under NTP correction, and a backwards jump would produce a
 // negative RTT (those samples are discarded, see #complete below).
-const hostGlobals = globalThis as {
+// The cast goes through unknown deliberately: with lib set to ES2022 and no
+// @types/node, typeof globalThis declares none of these hosts, so a direct
+// cast fails to compile on a clean checkout even though it happens to work
+// on machines where ambient Node types leak in from elsewhere.
+const hostGlobals = globalThis as unknown as {
   performance?: { now: () => number };
   setTimeout: (callback: () => void, ms: number) => unknown;
   clearTimeout: (handle: unknown) => void;
